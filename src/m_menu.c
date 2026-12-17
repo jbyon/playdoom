@@ -751,10 +751,9 @@ void M_NewGame(int choice)
 	
     // Doom II disabled the episode select screen.
 
-    if (gamemode == commercial)
-	M_SetupNextMenu(&NewDef);
-    else
-	M_SetupNextMenu(&EpiDef);
+    // Doom Strolling: one episode only, so go straight to the skill menu
+    // (epi stays 0, i.e. episode 1, because the episode menu is never shown).
+    M_SetupNextMenu(&NewDef);
 }
 
 
@@ -1414,6 +1413,11 @@ void M_Drawer (void)
 
     if (!menuactive)
 	return;
+
+    // Doom Strolling: on the title screen the menu gets a plain black screen,
+    // so it never fights with the title text behind it.
+    if (gamestate == GS_DEMOSCREEN)
+	V_ClearScreen();
 
     if (currentMenu->routine)
 	currentMenu->routine();         // call Draw routine

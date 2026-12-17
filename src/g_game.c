@@ -1066,6 +1066,14 @@ void G_DoCompleted (void)
     
     if (gamemode != commercial)
     {
+        // Doom Strolling: the game is one level. Finishing E1M1 ends it, instead of
+        // carrying on into Freedoom's E1M2.
+        if (gameepisode == 1 && gamemap == 1)
+        {
+            gameaction = ga_victory;
+            return;
+        }
+
         switch(gamemap)
         {
             case 8:

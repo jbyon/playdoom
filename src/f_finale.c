@@ -65,7 +65,7 @@ typedef struct
 
 static textscreen_t textscreens[] =
 {
-    { doom,      1, 8,  "FLOOR4_8",  E1TEXT},
+    { doom,      1, 1,  "DSFBLACK",  E1TEXT},   // Doom Strolling: ends after E1M1, plain black background
     { doom,      2, 8,  "SFLR6_1",   E2TEXT},
     { doom,      3, 8,  "MFLR8_4",   E3TEXT},
     { doom,      4, 8,  "MFLR8_3",   E4TEXT},
@@ -624,7 +624,7 @@ static void F_ArtScreenDrawer(void)
             case 1:
                 if (gameversion >= exe_ultimate)
                 {
-                    lumpname = "CREDIT";
+                    lumpname = "TITLEPIC";   // Doom Strolling: back to our title, not Freedoom's credits
                 }
                 else
                 {

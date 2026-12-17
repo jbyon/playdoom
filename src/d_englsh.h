@@ -349,21 +349,13 @@
 //	F_Finale.C
 //
 #define E1TEXT \
-"Once you beat the big badasses and\n"\
-"clean out the moon base you're supposed\n"\
-"to win, aren't you? Aren't you? Where's\n"\
-"your fat reward and ticket home? What\n"\
-"the hell is this? It's not supposed to\n"\
-"end this way!\n"\
-"\n" \
-"It stinks like rotten meat, but looks\n"\
-"like the lost Deimos base.  Looks like\n"\
-"you're stuck on The Shores of Hell.\n"\
-"The only way out is through.\n"\
+"You made it to the 22 Fillmore.\n"\
 "\n"\
-"To continue the DOOM experience, play\n"\
-"The Shores of Hell and its amazing\n"\
-"sequel, Inferno!\n"
+"Books, ice cream, an oat latte,\n"\
+"a walk in the park and a drink\n"\
+"at Harry's. Not a bad stroll.\n"\
+"\n"\
+"Search & Destroy: complete.\n"
 
 
 #define E2TEXT \
