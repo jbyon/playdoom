@@ -86,7 +86,7 @@
 #define GOTREDSKULL	"Picked up a red skull key."
 
 #define GOTINVUL	"Invulnerability!"
-#define GOTBERSERK	"Berserk!"
+#define GOTBERSERK	"Punch power! B + Left/Right changes weapon."
 #define GOTINVIS	"Partial Invisibility"
 #define GOTSUIT	"Radiation Shielding Suit"
 #define GOTMAP	"Computer Area Map"
@@ -108,7 +108,7 @@
 #define GOTCHAINSAW	"A chainsaw!  Find some meat!"
 #define GOTLAUNCHER	"You got the rocket launcher!"
 #define GOTPLASMA	"You got the plasma gun!"
-#define GOTSHOTGUN	"You got the shotgun!"
+#define GOTSHOTGUN	"Shotgun! B + Left/Right changes weapon."
 #define GOTSHOTGUN2	"You got the super shotgun!"
 
 //
