@@ -78,9 +78,9 @@
 #define GOTMEDIKIT	"Picked up a medikit."
 #define GOTSUPER	"Supercharge!"
 
-#define GOTBLUECARD	"Picked up the blue key... and an oat latte."
-#define GOTYELWCARD	"Picked up a yellow keycard."
-#define GOTREDCARD	"Picked up a red keycard."
+#define GOTBLUECARD	"Oat latte acquired. The hill is yours."
+#define GOTYELWCARD	"Found your ID! Harry's will let you in."
+#define GOTREDCARD	"Your Clipper card! Go catch the 22."
 #define GOTBLUESKUL	"Picked up a blue skull key."
 #define GOTYELWSKUL	"Picked up a yellow skull key."
 #define GOTREDSKULL	"Picked up a red skull key."
@@ -117,9 +117,9 @@
 #define PD_BLUEO	"You need a blue key to activate this object"
 #define PD_REDO	"You need a red key to activate this object"
 #define PD_YELLOWO	"You need a yellow key to activate this object"
-#define PD_BLUEK	"Need the blue key. Try Blue Bottle on Jackson."
-#define PD_REDK	"Need the red key. Harry's Bar has it."
-#define PD_YELLOWK	"Yellow key: bottom of the Alta Plaza stairs."
+#define PD_BLUEK	"Coffee first. Blue Bottle is up on Jackson."
+#define PD_REDK	"No Clipper card. You left it at Harry's."
+#define PD_YELLOWK	"Need ID. You dropped it by the park stairs."
 
 //
 //	G_game.C
