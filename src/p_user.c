@@ -322,6 +322,10 @@ void P_PlayerThink (player_t* player)
     }
     else
 	player->usedown = false;
+
+    // Doom Strolling: walking into a door opens it.
+    if (cmd->forwardmove > 0 && !(cmd->buttons & BT_USE))
+	P_AutoUseLines (player);
     
     // cycle psprites
     P_MovePsprites (player);

@@ -1133,6 +1133,11 @@ P_LineAttack
 //
 mobj_t*		usething;
 
+// Doom Strolling: true while P_AutoUseLines is running. Walking into a closed door
+// opens it (or shows the locked-door hint) without pressing use.
+static boolean	autouse;
+static int	autouse_next_tic;
+
 boolean	PTR_UseTraverse (intercept_t* in)
 {
     int		side;
@@ -1142,13 +1147,35 @@ boolean	PTR_UseTraverse (intercept_t* in)
 	P_LineOpening (in->d.line);
 	if (openrange <= 0)
 	{
-	    S_StartSound (usething, sfx_noway);
+	    if (!autouse)
+		S_StartSound (usething, sfx_noway);
 	    
 	    // can't use through a wall
 	    return false;	
 	}
 	// not a special line, but keep checking
 	return true ;		
+    }
+
+    if (autouse)
+    {
+	line_t *line = in->d.line;
+
+	// Only manual doors, and only when the door is closed and idle: using a door
+	// that is already open would close it again.
+	switch (line->special)
+	{
+	  case 1: case 26: case 27: case 28:
+	  case 31: case 32: case 33: case 34:
+	    break;
+	  default:
+	    return false;
+	}
+	if (line->sidenum[1] == -1
+	 || sides[line->sidenum[1]].sector->specialdata != NULL)
+	    return false;
+
+	autouse_next_tic = leveltime + TICRATE;	// at most once a second
     }
 	
     side = 0;
@@ -1186,6 +1213,21 @@ void P_UseLines (player_t*	player)
     y2 = y1 + (USERANGE>>FRACBITS)*finesine[angle];
 	
     P_PathTraverse ( x1, y1, x2, y2, PT_ADDLINES, PTR_UseTraverse );
+}
+
+//
+// P_AutoUseLines
+// Doom Strolling: called while the player walks forward. Opens a closed door
+// right in front of them, as if they had pressed use.
+//
+void P_AutoUseLines (player_t* player)
+{
+    if (leveltime < autouse_next_tic && autouse_next_tic - leveltime <= TICRATE)
+	return;
+
+    autouse = true;
+    P_UseLines (player);
+    autouse = false;
 }
 
 
