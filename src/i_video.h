@@ -34,6 +34,7 @@
 #define SCREENHEIGHT_4_3 240
 
 extern uint8_t graymap[256];
+extern uint8_t uimap[256];
 extern const uint8_t shades[17][4];
 
 typedef boolean (*grabmouse_callback_t)(void);

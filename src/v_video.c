@@ -148,7 +148,7 @@ void V_DrawPatch(int x, int y, patch_t *patch)
 
             while (count--)
             {
-                if (shades[graymap[*source++]][(yoff++) & 3] & xmask) {
+                if (shades[uimap[*source++]][(yoff++) & 3] & xmask) {
                     *dest |= xmask;
                 } else {
                     *dest &= ~xmask;
@@ -215,7 +215,7 @@ void V_DrawPatchFlipped(int x, int y, patch_t *patch)
 
             while (count--)
             {
-                if (shades[graymap[*source++]][(yoff++) & 3] & xmask) {
+                if (shades[uimap[*source++]][(yoff++) & 3] & xmask) {
                     *dest |= xmask;
                 } else {
                     *dest &= ~xmask;
@@ -289,7 +289,7 @@ void V_DrawPatchFont(int x, int y, patch_t *patch)
 
             while (count--)
             {
-                if (*source++ < 190) {
+                if (uimap[*source++] >= 8) {
                     *dest |= xmask;
                 } else {
                     *dest &= ~xmask;
@@ -359,7 +359,7 @@ void V_StretchColumn(int x, int y, column_t *column) {
             int yoff = y + ((6*desty)/5);
             pixel_t *dest = desttop + ((6*desty)/5)*SCREENSTRIDE;
             pixel_t *destend = desttop + ((6*(desty+1))/5)*SCREENSTRIDE;
-            uint8_t gray = graymap[*source++];
+            uint8_t gray = uimap[*source++];
             do {
                 if (shades[gray][(yoff++) & 3] & xmask) {
                     *dest |= xmask;

@@ -117,16 +117,43 @@ const uint8_t shades[17][4] = {
 //
 // I_SetPalette
 //
+// Tone mapping. Mirrored in the parent repo's tools/tonemap.py: keep the two in sync.
+// World (3D view): blend of luma and brightest channel, contrast-stretched, snapped to 9 even
+// shades so surfaces dither into regular patterns instead of noise.
+#define WORLD_LO 12
+#define WORLD_HI 172
+// UI (status bar, menus, text): brightest channel, snapped to black / 50% / white, so red
+// digits and text stand out from the grey bar.
+#define UI_LO 72
+#define UI_HI 112
+
+// which shade for each color, for 2D drawing (v_video.c)?
+uint8_t uimap[256];
+
 void I_SetPalette (byte *doompalette)
 {
     int i;
 
     for (i=0; i<256; ++i)
     {
-        uint8_t red = *doompalette++;
-        uint8_t green = *doompalette++;
-        uint8_t blue = *doompalette++;
-        graymap[i] = (red * 299 + green * 587 + blue * 114) / 15001;
+        int red = *doompalette++;
+        int green = *doompalette++;
+        int blue = *doompalette++;
+        int luma = (red * 299 + green * 587 + blue * 114) / 1000;
+        int top = red > green ? red : green;
+        int v;
+
+        if (blue > top) top = blue;
+        v = (luma + top) / 2;
+
+        if (v <= WORLD_LO)
+            graymap[i] = 0;
+        else if (v >= WORLD_HI)
+            graymap[i] = 16;
+        else
+            graymap[i] = (((v - WORLD_LO) * 8 + (WORLD_HI - WORLD_LO) / 2) / (WORLD_HI - WORLD_LO)) * 2;
+
+        uimap[i] = top < UI_LO ? 0 : top < UI_HI ? 8 : 16;
     }
 }
 
