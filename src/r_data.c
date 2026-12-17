@@ -159,6 +159,15 @@ fixed_t*	spritewidth;
 fixed_t*	spriteoffset;
 fixed_t*	spritetopoffset;
 
+// Doom Strolling: sprites whose art is drawn at twice the resolution (2 pixels per map unit).
+// Keep this list in step with HIRES in tools/sprites.py.
+byte*		spritehires;
+static const char *hires_prefixes[] = {
+    "POSS", "SPOS", "TROO", "SARG", "BAL1",
+    "CLIP", "SHEL", "STIM", "MEDI", "BON1", "BON2", "ARM1", "PSTR", "SHOT",
+    "BKEY", "YKEY", "RKEY", NULL
+};
+
 lighttable_t	*colormaps;
 
 
@@ -654,6 +663,7 @@ void R_InitFlats (void)
 void R_InitSpriteLumps (void)
 {
     int		i;
+    int		j;
     patch_t	*patch;
 	
     firstspritelump = W_GetNumForName ("S_START") + 1;
@@ -663,6 +673,7 @@ void R_InitSpriteLumps (void)
     spritewidth = Z_Malloc (numspritelumps*sizeof(*spritewidth), PU_STATIC, 0);
     spriteoffset = Z_Malloc (numspritelumps*sizeof(*spriteoffset), PU_STATIC, 0);
     spritetopoffset = Z_Malloc (numspritelumps*sizeof(*spritetopoffset), PU_STATIC, 0);
+    spritehires = Z_Malloc (numspritelumps, PU_STATIC, 0);
 	
     for (i=0 ; i< numspritelumps ; i++)
     {
@@ -673,6 +684,17 @@ void R_InitSpriteLumps (void)
 	spritewidth[i] = SHORT(patch->width)<<FRACBITS;
 	spriteoffset[i] = SHORT(patch->leftoffset)<<FRACBITS;
 	spritetopoffset[i] = SHORT(patch->topoffset)<<FRACBITS;
+	spritehires[i] = 0;
+	for (j=0 ; hires_prefixes[j] ; j++)
+	{
+	    if (!M_strncasecmp (lumpinfo[firstspritelump+i]->name, hires_prefixes[j], 4))
+	    {
+		spritehires[i] = 1;
+		spritewidth[i] /= 2;
+		spriteoffset[i] /= 2;
+		spritetopoffset[i] /= 2;
+	    }
+	}
     }
 }
 

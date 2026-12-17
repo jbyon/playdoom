@@ -394,6 +394,8 @@ R_DrawVisSprite
     column_t*		column;
     int			texturecolumn;
     fixed_t		frac;
+    fixed_t		xstep;
+    int			hires;
     patch_t*		patch;
 	
 	
@@ -413,19 +415,23 @@ R_DrawVisSprite
 	    ( (vis->mobjflags & MF_TRANSLATION) >> (MF_TRANSSHIFT-8) );
     }
 	
-    dc_iscale = abs(vis->xiscale)>>detailshift;
-    dc_texturemid = vis->texturemid;
-    frac = vis->startfrac;
-    spryscale = vis->scale;
+    // Doom Strolling: hi-res sprites hold 2 pixels per map unit, so step through the
+    // art twice as fast and draw it at half scale.
+    hires = spritehires[vis->patch];
+    xstep = vis->xiscale * (1 << hires);
+    dc_iscale = (abs(vis->xiscale)>>detailshift) << hires;
+    dc_texturemid = vis->texturemid * (1 << hires);
+    frac = vis->startfrac * (1 << hires);
+    spryscale = vis->scale >> hires;
     sprtopscreen = centeryfrac - FixedMul(dc_texturemid,spryscale);
 	
-    for (dc_x=vis->x1 ; dc_x<=vis->x2 ; dc_x++, frac += vis->xiscale)
+    for (dc_x=vis->x1 ; dc_x<=vis->x2 ; dc_x++, frac += xstep)
     {
 	texturecolumn = frac>>FRACBITS;
-#ifdef RANGECHECK
-	if (texturecolumn < 0 || texturecolumn >= SHORT(patch->width))
-	    I_Error ("R_DrawSpriteRange: bad texturecolumn");
-#endif
+	if (texturecolumn < 0)
+	    texturecolumn = 0;
+	else if (texturecolumn >= SHORT(patch->width))
+	    texturecolumn = SHORT(patch->width) - 1;
 	column = (column_t *) ((byte *)patch +
 			       LONG(patch->columnofs[texturecolumn]));
 	R_DrawMaskedColumn (column);

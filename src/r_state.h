@@ -42,6 +42,7 @@ extern fixed_t*		spritewidth;
 
 extern fixed_t*		spriteoffset;
 extern fixed_t*		spritetopoffset;
+extern byte*		spritehires;
 
 extern lighttable_t*	colormaps;
 
