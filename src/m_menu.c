@@ -289,11 +289,11 @@ menuitem_t NewGameMenu[]=
 menu_t  NewDef =
 {
     newg_end,		// # of menu items
-    &EpiDef,		// previous menu
+    &MainDef,		// previous menu (Doom Strolling: no episode menu)
     NewGameMenu,	// menuitem_t ->
     M_DrawNewGame,	// drawing routine ->
     88,83,              // x,y
-    hurtme		// lastOn
+    killthings		// lastOn (Doom Strolling: default to the easiest skill)
 };
 
 
