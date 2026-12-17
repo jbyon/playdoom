@@ -591,7 +591,10 @@ void R_ProjectSprite (mobj_t* thing)
 	if (index >= MAXLIGHTSCALE) 
 	    index = MAXLIGHTSCALE-1;
 
-	vis->colormap = spritelights[index];
+	// Doom Strolling: sprites are black-and-white ink drawings; dimming them with
+	// distance turns them into dither noise, so always draw them at full brightness.
+	(void)index;
+	vis->colormap = colormaps;
     }	
 }
 
@@ -724,7 +727,7 @@ void R_DrawPSprite (pspdef_t* psp)
     else
     {
 	// local light
-	vis->colormap = spritelights[MAXLIGHTSCALE-1];
+	vis->colormap = colormaps;	// Doom Strolling: weapon always full brightness too
     }
 	
     R_DrawVisSprite (vis, vis->x1, vis->x2);
