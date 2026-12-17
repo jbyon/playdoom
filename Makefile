@@ -44,5 +44,7 @@ ULIBS =
 include $(SDK)/C_API/buildsupport/common.mk
 
 # TODO clean up code that triggers the strict prototypes warning
-CPFLAGS += -Wno-strict-prototypes -DNDEBUG -Oz -flto
+# -Oz needs GCC 12 or newer; fall back to -Os on older toolchains.
+SIZE_OPT := $(shell arm-none-eabi-gcc -Oz -E -x c /dev/null >/dev/null 2>&1 && echo -Oz || echo -Os)
+CPFLAGS += -Wno-strict-prototypes -DNDEBUG $(SIZE_OPT) -flto
 LDFLAGS += -flto

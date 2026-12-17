@@ -78,7 +78,7 @@
 #define GOTMEDIKIT	"Picked up a medikit."
 #define GOTSUPER	"Supercharge!"
 
-#define GOTBLUECARD	"Picked up a blue keycard."
+#define GOTBLUECARD	"Picked up the blue key... and an oat latte."
 #define GOTYELWCARD	"Picked up a yellow keycard."
 #define GOTREDCARD	"Picked up a red keycard."
 #define GOTBLUESKUL	"Picked up a blue skull key."
@@ -117,9 +117,9 @@
 #define PD_BLUEO	"You need a blue key to activate this object"
 #define PD_REDO	"You need a red key to activate this object"
 #define PD_YELLOWO	"You need a yellow key to activate this object"
-#define PD_BLUEK	"You need a blue key to open this door"
-#define PD_REDK	"You need a red key to open this door"
-#define PD_YELLOWK	"You need a yellow key to open this door"
+#define PD_BLUEK	"Need the blue key. Try Blue Bottle on Jackson."
+#define PD_REDK	"Need the red key. Harry's Bar has it."
+#define PD_YELLOWK	"Yellow key: bottom of the Alta Plaza stairs."
 
 //
 //	G_game.C
@@ -131,7 +131,7 @@
 //
 #define HUSTR_MSGU	"[Message unsent]"
 
-#define HUSTR_E1M1	"E1M1: Hangar"
+#define HUSTR_E1M1	"E1M1: Search & Destroy"
 #define HUSTR_E1M2	"E1M2: Nuclear Plant"
 #define HUSTR_E1M3	"E1M3: Toxin Refinery"
 #define HUSTR_E1M4	"E1M4: Command Control"

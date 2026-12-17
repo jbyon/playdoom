@@ -1,6 +1,6 @@
-name=PlayDoom
+name=Doom Strolling: Fillmore
 author=spazzylemons
-description=Doom port to Playdate based on Chocolate Doom
+description=A stroll up Fillmore Street. Built on PlayDoom and Freedoom.
 bundleID=me.spazzylemons.playdoom
 imagePath=images
 contentWarning=This game contains mild bloodshed and gore.

@@ -124,7 +124,7 @@ wad_file_t *W_AddFile (char *filename)
                     "file in the -file list.");
         }
 
-        reloadname = strdup(filename);
+        reloadname = M_StringDuplicate(filename);
         reloadlump = numlumps;
         ++filename;
     }

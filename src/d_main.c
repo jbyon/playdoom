@@ -1117,7 +1117,7 @@ void D_DoomMain1 (void)
 
     if (p)
     {
-        char *uc_filename = strdup(myargv[p + 1]);
+        char *uc_filename = M_StringDuplicate(myargv[p + 1]);
         M_ForceUppercase(uc_filename);
 
         // With Vanilla you have to specify the file without extension,
