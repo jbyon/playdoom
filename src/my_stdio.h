@@ -1,6 +1,10 @@
 #ifndef MY_STDIO_H
 #define MY_STDIO_H
 
+// Newer Playdate SDKs (pd_api_network.h) include <stdio.h>. Pull it in first
+// so the macro overrides below do not mangle the system declarations.
+#include <stdio.h>
+
 #include "printf.h"
 
 #define REMOVE_PRINTF
@@ -10,6 +14,7 @@
 #define printf(fmt, ...) do { __VA_ARGS__; } while (0)
 #endif
 
+#undef EOF
 #define EOF (-1)
 
 #ifndef SEEK_SET
