@@ -24,6 +24,8 @@
 #include <stdlib.h>
 
 #include "dstrings.h"
+
+extern int lesson_target_hit;	// p_user.c
 #include "doomdef.h"
 #include "doomstat.h"
 
@@ -999,6 +1001,8 @@ P_ShootSpecialLine
 	// OPEN DOOR
 	if (EV_DoDoor(line,vld_open) && thing->player)
 	    thing->player->message = line->tag == 3 ? PRACTICEHIT : TARGETHIT;	// Doom Strolling: 3 = the lesson
+	if (line->tag == 3)
+	    lesson_target_hit = 1;
 	P_ChangeSwitchTexture(line,1);
 	break;
 	

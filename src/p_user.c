@@ -27,6 +27,8 @@
 #include "p_local.h"
 
 #include "doomstat.h"
+#include "dstrings.h"
+#include "r_sky.h"
 
 
 
@@ -226,6 +228,73 @@ void P_DeathThink (player_t* player)
 //
 // P_PlayerThink
 //
+//
+// Doom Strolling: the lesson and the room tips, shown in the message bar.
+//
+// The first shop is a lesson. Each step asks for one action; the tip for the first step not yet
+// done is repeated every few seconds until it is, and the lesson ends when Sid steps outside.
+// After that, walking into a tagged shop (sector tags 11-13) shows that shop's tip once per visit.
+//
+int	lesson_target_hit;	// set in p_spec.c when the practice target (line tag 3) is shot
+
+static void P_LessonTicker (player_t* player)
+{
+    static const char *tips[] = { LESSON_TURN, LESSON_PICKUP, LESSON_DOOR, LESSON_SHOOT,
+				  LESSON_SWAP, LESSON_MAP, LESSON_DONE };
+    static int		lasttic, step, wait, turned, done[6], over, lasttag;
+    sector_t*		sec = player->mo->subsector->sector;
+    int			i;
+
+    if (leveltime < lasttic || leveltime <= 1)	// a new level (or a restart)
+    {
+	step = -1;
+	wait = turned = over = lasttag = lesson_target_hit = 0;
+	for (i = 0; i < 6; i++)
+	    done[i] = 0;
+    }
+    lasttic = leveltime;
+
+    if (sec->tag != lasttag)			// room tips
+    {
+	lasttag = sec->tag;
+	if (lasttag == 11) player->message = TIP_SCOOPS;
+	if (lasttag == 12) player->message = TIP_COFFEE;
+	if (lasttag == 13) player->message = TIP_DARTS;
+    }
+
+    if (over)
+	return;
+    if (sec->ceilingpic == skyflatnum)		// out on the street: class dismissed
+    {
+	over = 1;
+	return;
+    }
+
+    turned += player->cmd.angleturn < 0 ? -player->cmd.angleturn : player->cmd.angleturn;
+    if (turned >= 16384)			done[0] = 1;	// a quarter turn of the crank
+    if (player->bonuscount)			done[1] = 1;	// picked something up
+    if (player->armorpoints >= 100)		done[2] = 1;	// opened the cupboard, took the armor
+    if (lesson_target_hit)			done[3] = 1;
+    if (player->readyweapon != wp_pistol
+     || player->pendingweapon != wp_nochange)	done[4] = 1;
+    if (automapactive)				done[5] = 1;
+
+    for (i = 0; i < 6 && done[i]; i++)
+	;
+    if (i != step)
+    {
+	step = i;
+	wait = (i == 0) ? TICRATE : TICRATE / 2;	// let the pickup message show for a moment
+    }
+    if (--wait <= 0)
+    {
+	player->message = tips[step];
+	wait = 6 * TICRATE;
+	if (step == 6)
+	    over = 1;
+    }
+}
+
 void P_PlayerThink (player_t* player)
 {
     ticcmd_t*		cmd;
@@ -349,6 +418,8 @@ void P_PlayerThink (player_t* player)
     if (player->powers[pw_ironfeet])
 	player->powers[pw_ironfeet]--;
 		
+    P_LessonTicker (player);
+
     if (player->damagecount)
 	player->damagecount--;
 		

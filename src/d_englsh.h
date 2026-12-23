@@ -76,8 +76,20 @@
 #define GOTSTIM	"Picked up a stimpack."
 #define GOTMEDINEED	"Picked up a medikit that you REALLY need!"
 #define GOTMEDIKIT	"Picked up a medikit."
+// Doom Strolling: lesson steps and room tips (p_user.c). Keep each under 45 characters.
+#define LESSON_TURN	"Sid! Turn the crank to look around."
+#define LESSON_PICKUP	"D-pad walks. Walk over an item to grab it."
+#define LESSON_DOOR	"Walk into the STAFF ONLY doors to open them."
+#define LESSON_SHOOT	"Crank aims, A shoots. Hit the pitch deck!"
+#define LESSON_SWAP	"Hold B, tap Left or Right to swap weapons."
+#define LESSON_MAP	"Hold B, tap Up for the map. Same to close."
+#define LESSON_DONE	"Ready, Sid. P.S. one shelf here is a door."
+#define TIP_SCOOPS	"The special isn't from the sea or the bees."
+#define TIP_COFFEE	"Walk into ORDER, then dash to the PICK-UP."
+#define TIP_DARTS	"Darts night. Hit the board behind the bar."
+
 #define BUTTONPRESSED	"Order up! Run to the pick-up hatch!"
-#define PRACTICEHIT	"Nice shot, Sid. The cupboard is open."
+#define PRACTICEHIT	"Nice shot, Sid. The book drop is open."
 #define TARGETHIT	"Bullseye! The prize cabinet is open."
 
 #define GOTSUPER	"Search & Destroy no. 1! You found the zine."
