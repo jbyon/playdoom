@@ -998,7 +998,7 @@ P_ShootSpecialLine
       case 46:
 	// OPEN DOOR
 	if (EV_DoDoor(line,vld_open) && thing->player)
-	    thing->player->message = TARGETHIT;	// Doom Strolling
+	    thing->player->message = line->tag == 3 ? PRACTICEHIT : TARGETHIT;	// Doom Strolling: 3 = the lesson
 	P_ChangeSwitchTexture(line,1);
 	break;
 	

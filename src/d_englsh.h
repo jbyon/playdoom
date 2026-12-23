@@ -77,13 +77,14 @@
 #define GOTMEDINEED	"Picked up a medikit that you REALLY need!"
 #define GOTMEDIKIT	"Picked up a medikit."
 #define BUTTONPRESSED	"Order up! Run to the pick-up hatch!"
+#define PRACTICEHIT	"Nice shot, Sid. The cupboard is open."
 #define TARGETHIT	"Bullseye! The prize cabinet is open."
 
 #define GOTSUPER	"Search & Destroy no. 1! You found the zine."
 
 #define GOTBLUECARD	"Oat latte acquired. The hill is yours."
-#define GOTYELWCARD	"Found your ID! Harry's will let you in."
-#define GOTREDCARD	"Your Clipper card! Go catch the 22."
+#define GOTYELWCARD	"Sid's ID! So that's where it went."
+#define GOTREDCARD	"Sid's Clipper card! Go catch the 22."
 #define GOTBLUESKUL	"Picked up a blue skull key."
 #define GOTYELWSKUL	"Picked up a yellow skull key."
 #define GOTREDSKULL	"Picked up a red skull key."
@@ -120,9 +121,9 @@
 #define PD_BLUEO	"You need a blue key to activate this object"
 #define PD_REDO	"You need a red key to activate this object"
 #define PD_YELLOWO	"You need a yellow key to activate this object"
-#define PD_BLUEK	"Coffee first. Blue Bottle is up on Jackson."
-#define PD_REDK	"No Clipper card. You left it at Harry's."
-#define PD_YELLOWK	"Need ID. You dropped it by the park stairs."
+#define PD_BLUEK	"Not without a coffee, Sid."
+#define PD_REDK	"No Clipper card, no ride."
+#define PD_YELLOWK	"Harry's is checking ID tonight."
 
 //
 //	G_game.C
@@ -353,17 +354,14 @@
 //
 #define E1TEXT \
 "The doors of the 22 hiss shut\n"\
-"behind you.\n"\
+"behind Sid.\n"\
 "\n"\
-"One book. One oat latte. A game\n"\
-"of darts you will be telling\n"\
-"people about for years.\n"\
+"Nobody on board has a pitch deck.\n"\
+"Nobody says \"agentic\".\n"\
 "\n"\
-"Behind you the founders are still\n"\
-"pitching, to nobody at all.\n"\
-"\n"\
-"Fillmore slides past the window,\n"\
-"quiet again.\n"\
+"He makes the show with four\n"\
+"minutes to spare, and the band\n"\
+"opens with his favorite song.\n"\
 "\n"\
 "Search & Destroy: complete.\n"
 

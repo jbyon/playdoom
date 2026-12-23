@@ -42,6 +42,7 @@ switchlist_t alphSwitchList[] =
     // Doom Strolling: the Blue Bottle till and the Harry's dartboard
     {"DSORDER",	"DSORDER2",	1},
     {"DSDART",	"DSDART2",	1},
+    {"DSDECK",	"DSDECK2",	1},
 
     // Doom shareware episode 1 switches
     {"SW1BRCOM",	"SW2BRCOM",	1},
