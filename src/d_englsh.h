@@ -76,6 +76,9 @@
 #define GOTSTIM	"Picked up a stimpack."
 #define GOTMEDINEED	"Picked up a medikit that you REALLY need!"
 #define GOTMEDIKIT	"Picked up a medikit."
+#define BUTTONPRESSED	"Order up! Run to the pick-up hatch!"
+#define TARGETHIT	"Bullseye! The prize cabinet is open."
+
 #define GOTSUPER	"Search & Destroy no. 1! You found the zine."
 
 #define GOTBLUECARD	"Oat latte acquired. The hill is yours."

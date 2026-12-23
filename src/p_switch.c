@@ -18,6 +18,7 @@
 //
 
 #include "i_system.h"
+#include "dstrings.h"
 #include "doomdef.h"
 #include "p_local.h"
 
@@ -38,6 +39,10 @@
 //
 switchlist_t alphSwitchList[] =
 {
+    // Doom Strolling: the Blue Bottle till and the Harry's dartboard
+    {"DSORDER",	"DSORDER2",	1},
+    {"DSDART",	"DSDART2",	1},
+
     // Doom shareware episode 1 switches
     {"SW1BRCOM",	"SW2BRCOM",	1},
     {"SW1BRN1",	"SW2BRN1",	1},
@@ -534,7 +539,11 @@ P_UseSpecialLine
       case 63:
 	// Raise Door
 	if (EV_DoDoor(line,vld_normal))
+	{
 	    P_ChangeSwitchTexture(line,1);
+	    if (thing->player)	// Doom Strolling: say that the button worked
+		thing->player->message = BUTTONPRESSED;
+	}
 	break;
 	
       case 64:
