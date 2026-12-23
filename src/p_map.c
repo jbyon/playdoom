@@ -1167,13 +1167,15 @@ boolean	PTR_UseTraverse (intercept_t* in)
 	{
 	  case 1: case 26: case 27: case 28:
 	  case 31: case 32: case 33: case 34:
+	    if (line->sidenum[1] == -1
+	     || sides[line->sidenum[1]].sector->specialdata != NULL)
+		return false;
+	    break;
+	  case 63:	// wall button (the mini-games): walking into it presses it
 	    break;
 	  default:
 	    return false;
 	}
-	if (line->sidenum[1] == -1
-	 || sides[line->sidenum[1]].sector->specialdata != NULL)
-	    return false;
 
 	autouse_next_tic = leveltime + TICRATE;	// at most once a second
     }

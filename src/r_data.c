@@ -165,7 +165,7 @@ byte*		spritehires;
 static const char *hires_prefixes[] = {
     "POSS", "SPOS", "TROO", "SARG", "BAL1",
     "CLIP", "SHEL", "STIM", "MEDI", "BON1", "BON2", "ARM1", "PSTR", "SHOT",
-    "BKEY", "YKEY", "RKEY", NULL
+    "BKEY", "YKEY", "RKEY", "SOUL", NULL
 };
 
 lighttable_t	*colormaps;

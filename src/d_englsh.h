@@ -76,7 +76,7 @@
 #define GOTSTIM	"Picked up a stimpack."
 #define GOTMEDINEED	"Picked up a medikit that you REALLY need!"
 #define GOTMEDIKIT	"Picked up a medikit."
-#define GOTSUPER	"Supercharge!"
+#define GOTSUPER	"Search & Destroy no. 1! You found the zine."
 
 #define GOTBLUECARD	"Oat latte acquired. The hill is yours."
 #define GOTYELWCARD	"Found your ID! Harry's will let you in."
@@ -349,11 +349,18 @@
 //	F_Finale.C
 //
 #define E1TEXT \
-"You made it to the 22 Fillmore.\n"\
+"The doors of the 22 hiss shut\n"\
+"behind you.\n"\
 "\n"\
-"Books, ice cream, an oat latte,\n"\
-"a walk in the park and a drink\n"\
-"at Harry's. Not a bad stroll.\n"\
+"One book. One oat latte. A game\n"\
+"of darts you will be telling\n"\
+"people about for years.\n"\
+"\n"\
+"Behind you the founders are still\n"\
+"pitching, to nobody at all.\n"\
+"\n"\
+"Fillmore slides past the window,\n"\
+"quiet again.\n"\
 "\n"\
 "Search & Destroy: complete.\n"
 

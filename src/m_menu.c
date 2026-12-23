@@ -382,6 +382,21 @@ menu_t  ReadDef2 =
 };
 
 //
+// Doom Strolling: two story pages between choosing a skill and the level starting.
+//
+static int intro_skill;
+void M_IntroPage2(int choice);
+void M_IntroStart(int choice);
+void M_DrawIntro1(void);
+void M_DrawIntro2(void);
+
+menuitem_t IntroMenu1[] = { {1,"",M_IntroPage2} };
+menuitem_t IntroMenu2[] = { {1,"",M_IntroStart} };
+
+menu_t  IntroDef1 = { 1, &NewDef, IntroMenu1, M_DrawIntro1, 320,205, 0 };
+menu_t  IntroDef2 = { 1, &IntroDef1, IntroMenu2, M_DrawIntro2, 320,205, 0 };
+
+//
 // SOUND VOLUME MENU
 //
 enum
@@ -767,13 +782,40 @@ void M_DrawEpisode(void)
     V_DrawPatchFont(94, 58, W_CacheLumpName("M_EPISOD", PU_CACHE));
 }
 
+void M_DrawIntro1(void)
+{
+    inhelpscreens = true;
+    V_DrawStretched(40, 0, W_CacheLumpName("DSINTRO1", PU_CACHE));
+    V_BlackBars();
+}
+
+void M_DrawIntro2(void)
+{
+    inhelpscreens = true;
+    V_DrawStretched(40, 0, W_CacheLumpName("DSINTRO2", PU_CACHE));
+    V_BlackBars();
+}
+
+void M_IntroPage2(int choice)
+{
+    choice = 0;
+    M_SetupNextMenu(&IntroDef2);
+}
+
+void M_IntroStart(int choice)
+{
+    choice = 0;
+    G_DeferedInitNew(intro_skill,epi+1,1);
+    M_ClearMenus ();
+}
+
 void M_VerifyNightmare(int key)
 {
     if (key != KEY_MENU_CONFIRM)
 	return;
 		
-    G_DeferedInitNew(nightmare,epi+1,1);
-    M_ClearMenus ();
+    intro_skill = nightmare;
+    M_SetupNextMenu(&IntroDef1);
 }
 
 void M_ChooseSkill(int choice)
@@ -784,8 +826,9 @@ void M_ChooseSkill(int choice)
 	return;
     }
 	
-    G_DeferedInitNew(choice,epi+1,1);
-    M_ClearMenus ();
+    // Doom Strolling: tell the story first; the last page starts the game.
+    intro_skill = choice;
+    M_SetupNextMenu(&IntroDef1);
 }
 
 void M_Episode(int choice)

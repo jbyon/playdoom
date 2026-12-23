@@ -624,11 +624,11 @@ static void F_ArtScreenDrawer(void)
             case 1:
                 if (gameversion >= exe_ultimate)
                 {
-                    lumpname = "TITLEPIC";   // Doom Strolling: back to our title, not Freedoom's credits
+                    lumpname = "DSEND";   // Doom Strolling: our own ending picture
                 }
                 else
                 {
-                    lumpname = "HELP2";
+                    lumpname = "DSEND";
                 }
                 break;
             case 2:
