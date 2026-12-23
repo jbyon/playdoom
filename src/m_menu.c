@@ -393,8 +393,9 @@ void M_DrawIntro2(void);
 menuitem_t IntroMenu1[] = { {1,"",M_IntroPage2} };
 menuitem_t IntroMenu2[] = { {1,"",M_IntroStart} };
 
-menu_t  IntroDef1 = { 1, &NewDef, IntroMenu1, M_DrawIntro1, 320,205, 0 };
-menu_t  IntroDef2 = { 1, &IntroDef1, IntroMenu2, M_DrawIntro2, 320,205, 0 };
+// x, y put the blinking menu arrow in the right-hand margin, beside the page's "A NEXT" button.
+menu_t  IntroDef1 = { 1, &NewDef, IntroMenu1, M_DrawIntro1, 396,227, 0 };
+menu_t  IntroDef2 = { 1, &IntroDef1, IntroMenu2, M_DrawIntro2, 396,227, 0 };
 
 //
 // SOUND VOLUME MENU
