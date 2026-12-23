@@ -118,7 +118,9 @@ static int update(void *userdata) {
         if (entering_cheat)
             I_DrawCheat();
 
+#ifdef SHOW_FPS      // Doom Strolling: frame-rate counter, off unless built with SHOW_FPS=1
         playdate->system->drawFPS(0, 0);
+#endif
     }
 
 end:

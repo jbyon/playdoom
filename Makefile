@@ -31,6 +31,10 @@ UASRC =
 
 # List all user C define here, like -D_DEBUG=1
 UDEFS = 
+# Doom Strolling: `make SHOW_FPS=1` draws the frame-rate counter in the top-left corner.
+ifeq ($(SHOW_FPS),1)
+UDEFS += -DSHOW_FPS
+endif
 
 # Define ASM defines here
 UADEFS = 
